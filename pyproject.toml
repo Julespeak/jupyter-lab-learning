@@ -5,6 +5,7 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
+    "ipympl>=0.9.8",
     "jupyterlab>=4.5.1",
     "matplotlib>=3.10.8",
     "numpy>=2.2.6",

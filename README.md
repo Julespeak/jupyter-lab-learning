@@ -72,7 +72,76 @@ uv add seaborn         # Add seaborn for statistical visualization
 This automatically:
 - Installs the package in your virtual environment
 - Updates `pyproject.toml` with the new dependency
+- Updates `uv.lock` with the exact versions
 - Ensures reproducibility for others cloning the repo
+
+### Complete Workflow Example: Adding ipympl
+
+Here's a real-world example of adding the `ipympl` library to enable interactive matplotlib widgets:
+
+**1. Add the library using uv:**
+```bash
+uv add ipympl
+```
+
+Output shows what was installed:
+```
+Resolved 113 packages in 746ms
+Installed 4 packages in 6ms
+ + ipympl==0.9.8
+ + ipywidgets==8.1.8
+ + jupyterlab-widgets==3.0.16
+ + widgetsnbextension==4.0.15
+```
+
+**2. Verify it was added to pyproject.toml:**
+```bash
+cat pyproject.toml
+```
+
+You'll see `ipympl` added to the dependencies list:
+```toml
+[project]
+dependencies = [
+    "ipympl>=0.9.8",
+    "jupyterlab>=4.5.1",
+    "matplotlib>=3.10.8",
+    "numpy>=2.2.6",
+]
+```
+
+**3. Use it in your notebooks:**
+```python
+# Enable interactive matplotlib widgets
+%matplotlib widget
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Now your plots are interactive!
+plt.figure()
+plt.plot(np.sin(np.linspace(0, 2*np.pi, 100)))
+plt.show()
+```
+
+**4. Commit the changes:**
+```bash
+git add pyproject.toml uv.lock
+git commit -m "Add ipympl for interactive matplotlib widgets"
+```
+
+**Important**: Always commit both `pyproject.toml` AND `uv.lock`. The lock file ensures everyone gets the exact same dependency versions.
+
+**5. Others can sync the new dependencies:**
+
+When someone else pulls your changes:
+```bash
+git pull
+uv sync  # Installs ipympl and dependencies
+uv run jupyter lab
+```
+
+The `uv sync` command reads both files and recreates the exact environment.
 
 ## Development Dependencies
 
@@ -111,8 +180,10 @@ The `uv sync` command creates an identical environment using the locked dependen
 Located in `notebooks/mandelbrot_demo.ipynb`, this notebook demonstrates:
 - NumPy array operations
 - Complex number computation
-- Matplotlib visualization
+- Matplotlib visualization with interactive widgets (ipympl)
 - Iterative algorithms
+
+The notebook uses `%matplotlib widget` to enable interactive plots, allowing you to pan, zoom, and explore the Mandelbrot set dynamically.
 
 ## Contributing
 
